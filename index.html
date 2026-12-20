@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Segment Font</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <nav><b>▰ &nbsp; Embedded systems</b> <span>OFFLINE TOOL</span></nav>
+        <h1>Segment Font</h1>
+        <p>
+          Draw a seven-segment glyph and export a microcontroller lookup table
+          with custom bit order and display polarity.
+        </p>
+      </div>
+    </header>
+    <main>
+      <form>
+        <h2>Inputs</h2>
+        <label class="wide"
+          >Active segments (dash = none)<textarea
+            rows="3"
+            name="glyph"
+            required
+            maxlength="120000"
+            spellcheck="false"
+          >
+ABDEG</textarea></label
+        ><label class="wide"
+          >Bit order, low to high<textarea
+            rows="3"
+            name="order"
+            required
+            maxlength="120000"
+            spellcheck="false"
+          >
+ABCDEFGP</textarea></label
+        ><label
+          >Polarity<select name="mode">
+            <option>Common cathode</option>
+            <option>Common anode</option>
+          </select></label
+        >
+        <div class="row">
+          <button type="reset">Reset example</button
+          ><button class="primary" type="submit">Update</button>
+        </div>
+      </form>
+      <article>
+        <section>
+          <div class="row">
+            <h2>Results</h2>
+            <div>
+              <button id="download" hidden>Save</button>
+              <button id="print">Print</button>
+            </div>
+          </div>
+          <div id="warning" role="alert"></div>
+          <div id="view" aria-live="polite"></div>
+        </section>
+        <section>
+          <h2>Try this</h2>
+          Select digit 2, then toggle segment G to see how its bit changes. For
+          the standard order and common cathode, digit 0 is 0x3F.
+          <details>
+            <summary>Method and limits</summary>
+            <p>
+              The first letter in the order maps to bit 0. A is the top, B and C
+              are on the right, D is the bottom, E and F are on the left and G
+              is the centre. P is the decimal point. Common anode inverts all
+              eight output bits. The header contains digits 0–9 followed by the
+              custom glyph.
+            </p>
+          </details>
+        </section>
+      </article>
+    </main>
+  </body>
+</html>
